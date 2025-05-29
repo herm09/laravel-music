@@ -8,7 +8,7 @@
     </template>
 
     <template #action>
-      <Link v-if="$page.props.auth.isAdmin" :href="route('tracks.create')" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded w-full mb-">
+      <Link v-if="$page.props.auth.isdmin" :href="route('tracks.create')" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded w-full mb-">
       Ajouter une musique
       </Link>
     </template>

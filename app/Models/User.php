@@ -52,4 +52,15 @@ class User extends Authenticatable
     {
         return $this->hasMany(Playlist::class);
     }
+
+    public function getIsAdminAttribute()
+    {
+        return $this->attributes['admin'] ?? null;
+    }
+
+    public function apiKeys()
+    {
+        return $this->hasMany(\App\Models\ApiKey::class);
+    }
+
 }

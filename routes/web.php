@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ApiKeyController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PlaylistController;
 use App\Http\Controllers\TrackController;
@@ -33,3 +34,9 @@ Route::prefix('/')->name('tracks.')->group(function () {
 });
 
 Route::resource('playlists', PlaylistController::class)->middleware('auth');
+
+Route::middleware('auth')->prefix('dashboard/api-keys')->name('api-keys.')->group(function () {
+    Route::get('/', [ApiKeyController::class, 'index'])->name('index');
+    Route::post('/', [ApiKeyController::class, 'store'])->name('store');
+    Route::delete('{uuid}', [ApiKeyController::class, 'destroy'])->name('destroy');
+});
